@@ -1,0 +1,131 @@
+.paste {
+  min-height: 100svh;
+}
+.paste-form {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem clamp(1rem, 2.5vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--edge) clamp(3rem, 7vw, 6rem);
+}
+.paste-side {
+  grid-column: span 5;
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 30rem;
+  font-size: var(--m);
+  line-height: 1.4;
+}
+.paste h1 {
+  font-size: var(--xl);
+  font-weight: 780;
+  font-stretch: 94%;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  outline: none;
+}
+.paste-message {
+  font-weight: 700;
+}
+.paste-message .word {
+  margin-inline-start: 0.6em;
+}
+.paste-message:empty {
+  display: none;
+}
+.paste-keys {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+.paste-fields {
+  grid-column: 6 / -1;
+  display: grid;
+  gap: 2.25rem;
+}
+.field {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 0 0.9rem;
+}
+.field label {
+  font-size: var(--l);
+  font-weight: 740;
+  font-stretch: 95%;
+  letter-spacing: -0.012em;
+}
+.field-count[data-over] {
+  font-weight: 800;
+}
+.field textarea {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: 60vh;
+  padding: 0.6rem 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  font-size: var(--m);
+  line-height: 1.4;
+  resize: vertical;
+}
+/* The field grows with its text. Where the browser cannot do that, it has a handle. */
+@supports (field-sizing: content) {
+  .field textarea {
+    field-sizing: content;
+    resize: none;
+  }
+}
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom-width: 6px;
+  padding-bottom: calc(0.75rem - 4px);
+}
+.paste details[open] {
+  display: grid;
+  gap: 1.75rem;
+}
+.paste details .field {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  /* The button comes after the fields. */
+  .paste-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    font-size: var(--m);
+  }
+  .paste-side {
+    display: contents;
+  }
+  .paste-fields {
+    order: 1;
+    margin-top: 1rem;
+  }
+  .paste-message {
+    position: sticky;
+    bottom: 0;
+    order: 2;
+    padding-block: 0.75rem;
+    background: var(--ground);
+  }
+  .paste-keys {
+    order: 3;
+  }
+  .field {
+    grid-template-columns: 1fr auto;
+  }
+  .field > span:not(.field-count) {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .field textarea {
+    order: 2;
+  }
+}

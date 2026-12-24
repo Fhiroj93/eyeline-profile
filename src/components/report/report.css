@@ -1,0 +1,573 @@
+.report {
+  padding-bottom: clamp(3rem, 8vw, 7rem);
+}
+.report h2,
+.report h3,
+.report h4 {
+  letter-spacing: -0.014em;
+}
+.language {
+  padding: 2rem var(--edge) 0;
+  max-width: 60rem;
+  font-size: var(--m);
+  font-weight: 700;
+}
+
+/* Who checks for what: a sentence with two choices in it */
+.overview {
+  padding: clamp(3rem, 7vw, 6.5rem) var(--edge) 0;
+}
+.for-whom h2 {
+  font-size: var(--l);
+  font-weight: 250;
+  line-height: 1.25;
+}
+.pick {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.pick::after {
+  content: "";
+  position: absolute;
+  right: 0.1em;
+  top: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.22em;
+  border-radius: 50%;
+  background: currentcolor;
+  pointer-events: none;
+}
+.pick select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.85em 0 0;
+  appearance: none;
+  /* As long as the chosen words, where the browser can do it. */
+  field-sizing: content;
+  background: none;
+  border-bottom: 2px solid currentcolor;
+  font-weight: 760;
+  font-stretch: 95%;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+}
+.pick option {
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.own-role {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem 2rem;
+  max-width: 60rem;
+  margin-top: 1.5rem;
+}
+.own-role label {
+  font-weight: 700;
+}
+.own-role input,
+.ai-form input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border-bottom: 2px solid var(--ink);
+  background: none;
+  font-size: var(--m);
+  font-weight: 400;
+}
+.own-role ::placeholder,
+.ai-form ::placeholder,
+.blank::placeholder {
+  color: inherit;
+  opacity: 1;
+  font-weight: 200;
+}
+
+.six {
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0 -0.04em;
+  font-size: clamp(3.5rem, 11.2vw, 11.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.six a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  text-decoration: none;
+  font-weight: 130;
+  font-stretch: 77%;
+  /* One word after the other, because a new weight of such large letters costs the browser some time. */
+  transition:
+    font-weight 0.4s var(--out) calc(var(--place) * 0.17s),
+    font-stretch 0.4s var(--out) calc(var(--place) * 0.17s);
+}
+.six[data-seen] a {
+  font-weight: var(--weight);
+  font-stretch: var(--stretch);
+}
+/* The weight is the score, so pointing at a word may not change it. */
+.six a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.09em;
+}
+.six a span {
+  font-size: max(1.5rem, 0.3em);
+  font-weight: var(--weight);
+  font-stretch: 94%;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.first {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+.first h2 {
+  grid-column: span 4;
+  font-size: var(--l);
+  font-weight: 760;
+  font-stretch: 95%;
+  line-height: 1.08;
+}
+.first ol {
+  grid-column: 5 / -1;
+  display: grid;
+  gap: 1.25rem;
+  font-size: var(--l);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  font-weight: 250;
+}
+.first li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--m);
+  font-weight: 450;
+}
+.first li b {
+  font-weight: 740;
+  font-stretch: 95%;
+}
+
+/* One part of the profile. The browser may leave it alone until it comes near the window. */
+.part {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 60rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.75rem clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: clamp(4.5rem, 10vw, 9.5rem);
+  padding-inline: var(--edge);
+}
+.part-side {
+  grid-column: span 4;
+  position: sticky;
+  top: 1.75rem;
+  align-self: start;
+  display: grid;
+  gap: 1rem;
+  max-width: 21rem;
+}
+.part-side h2 {
+  font-size: clamp(2.75rem, 4.7vw, 5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.take .part-side h2 {
+  white-space: normal;
+}
+.part-main {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 2.25rem;
+  font-size: var(--m);
+  line-height: 1.42;
+}
+.part-main > * {
+  max-width: 100%;
+}
+
+.read {
+  font-weight: 740;
+  font-stretch: 95%;
+}
+.unread {
+  font-weight: 180;
+  font-stretch: 99%;
+}
+.now blockquote {
+  font-size: var(--l);
+  line-height: 1.14;
+  letter-spacing: -0.014em;
+  overflow-wrap: anywhere;
+}
+.now-long blockquote {
+  max-width: 44rem;
+  font-size: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+  line-height: 1.32;
+  letter-spacing: -0.004em;
+}
+.now figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--s);
+}
+
+.checks {
+  max-width: 46rem;
+}
+.checks > ul {
+  display: grid;
+  gap: 1.35rem;
+}
+.checks li {
+  position: relative;
+  padding-inline-start: 1.75em;
+}
+.checks li::before {
+  content: "";
+  position: absolute;
+  left: 0.55em;
+  top: 0.68em;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentcolor;
+  transform: translate(-50%, -50%);
+}
+.quote {
+  margin-top: 0.45rem;
+  font-size: var(--s);
+}
+.quote q {
+  font-weight: 700;
+}
+.fine {
+  margin-top: 1.75rem;
+  padding-inline-start: 1.75em;
+  font-weight: 250;
+}
+.fine b {
+  font-weight: 500;
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: clamp(0.5rem, 2vw, 2rem);
+}
+.builder > p {
+  max-width: 40rem;
+}
+.part h3 {
+  font-size: var(--l);
+  font-weight: 760;
+  font-stretch: 95%;
+  line-height: 1.1;
+}
+.choices,
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(1.25rem, 2.2vw, 2.25rem);
+}
+.pieces {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+.pieces li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1rem;
+  background: var(--ground);
+}
+.pieces li p {
+  font-size: var(--l);
+  font-weight: 700;
+  font-stretch: 95%;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+.pieces li[data-late] p {
+  font-weight: 220;
+  font-stretch: 100%;
+}
+.pieces [data-dragged] {
+  position: relative;
+  z-index: 2;
+}
+.piece-why {
+  grid-column: 2;
+  font-size: var(--s);
+}
+.pieces .word {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: var(--s);
+}
+.grip {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: -0.6rem;
+  cursor: grab;
+  touch-action: none;
+}
+.grip::before {
+  content: "";
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.35s var(--out);
+}
+.grip:hover::before,
+[data-dragged] .grip::before {
+  transform: scale(1.6);
+}
+[data-dragged] .grip {
+  cursor: grabbing;
+}
+.more-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.blank {
+  display: inline;
+  max-width: 100%;
+  min-width: 2.5em;
+  padding: 0 0.15em;
+  border-bottom: 2px solid currentcolor;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  field-sizing: content;
+}
+.blank:focus-visible {
+  outline-offset: 1px;
+  outline-width: 2px;
+}
+
+.letter {
+  display: grid;
+  gap: 1.35rem;
+  width: 100%;
+  font-size: clamp(1.25rem, 0.6vw + 1.05rem, 1.625rem);
+  line-height: 1.4;
+}
+.letter > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  gap: 0.25rem 2.25rem;
+}
+.letter p {
+  white-space: pre-line;
+}
+.letter span {
+  padding-top: 0.35em;
+  font-size: var(--s);
+}
+
+.job {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+.job h3 span {
+  font-weight: 250;
+  font-stretch: 100%;
+}
+.job-first {
+  font-weight: 700;
+}
+.lines {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+}
+.lines li {
+  position: relative;
+  padding-inline-start: 1.1em;
+}
+.lines li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: currentcolor;
+}
+.job-hint,
+.aside {
+  max-width: 46rem;
+  font-size: var(--s);
+}
+
+.skill-key {
+  max-width: 44rem;
+}
+.skill-key b[data-state] {
+  text-decoration: none;
+}
+.skill-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.55em;
+  font-size: clamp(2rem, 4.1vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+[data-state="shown"] {
+  font-weight: 800;
+  font-stretch: 108%;
+}
+[data-state="listed"] {
+  font-weight: 430;
+  font-stretch: 98%;
+}
+[data-state="missing"] {
+  font-weight: 130;
+  font-stretch: 84%;
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 0.12em;
+}
+
+.ideas {
+  display: grid;
+  gap: 2rem;
+  max-width: 46rem;
+}
+.ideas h4 {
+  font-size: clamp(1.5rem, 1vw + 1.15rem, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.idea-shows {
+  margin-top: 0.25rem;
+  font-size: var(--s);
+}
+.by-eye {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 46rem;
+}
+.by-eye legend {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+.by-eye label,
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 2.75rem;
+}
+.by-eye input,
+.tick input {
+  flex: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+.by-eye input:checked,
+.tick input:checked {
+  background: radial-gradient(var(--ink) 58%, transparent 61%);
+}
+.by-eye label:has(:checked) span {
+  font-weight: 200;
+}
+
+.ai > p {
+  max-width: 44rem;
+}
+.ai-form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  width: min(100%, 34rem);
+}
+.ai-form > label:not(.tick) {
+  font-weight: 700;
+}
+.ai-form > label a {
+  font-weight: 400;
+}
+.ai-report {
+  font-weight: 700;
+}
+.ai-report:empty {
+  display: none;
+}
+.versions {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 46rem;
+}
+.versions p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1080px) {
+  .part-side,
+  .part-main,
+  .first h2,
+  .first ol {
+    grid-column: 1 / -1;
+  }
+  .part-side {
+    position: static;
+    max-width: 34rem;
+  }
+  .part-side h2 {
+    font-size: clamp(3.25rem, 13vw, 6rem);
+  }
+}
+@media (max-width: 640px) {
+  .own-role,
+  .letter > div {
+    grid-template-columns: 1fr;
+  }
+  .pieces li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.5rem;
+  }
+  .pieces .word {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .six {
+    font-size: 14.6vw;
+    line-height: 0.92;
+  }
+  .six a {
+    gap: 0.5rem;
+  }
+}

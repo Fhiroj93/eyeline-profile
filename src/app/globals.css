@@ -1,0 +1,391 @@
+@import "tailwindcss";
+
+/* The theme is a data attribute on <html>, set before the first paint. See src/lib/theme.ts */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Three rules make the whole look:
+ * 1. Weight is attention. What people read is heavy, what they skip is thin. There is no grey text.
+ * 2. There are two colours, and the light swaps them.
+ * 3. There are two shapes: the circle (pupil) and the lens (lids). No boxes, no shadows.
+ */
+:root {
+  --olive: #3f4019;
+  --blush: #f6c9cf;
+  --pale: #fcedef;
+  --night: #1d1e0b;
+
+  --font: var(--font-anek), var(--font-anek-more), "Segoe UI", system-ui, sans-serif;
+  --edge: clamp(1rem, 2.8vw, 2.75rem);
+
+  /* Text sizes grow with the window. */
+  --s: 1.0625rem;
+  --m: clamp(1.1875rem, 0.6vw + 1rem, 1.4375rem);
+  --l: clamp(1.625rem, 1.7vw + 1.1rem, 2.75rem);
+  --xl: clamp(2.5rem, 5vw + 1rem, 6rem);
+
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Every part of the page picks one of these pairs. */
+:root,
+.tone-blush {
+  --ground: var(--blush);
+  --ink: var(--olive);
+}
+.tone-olive {
+  --ground: var(--olive);
+  --ink: var(--blush);
+}
+.tone-pale {
+  --ground: var(--pale);
+  --ink: var(--olive);
+}
+[data-theme="dark"],
+[data-theme="dark"] .tone-blush {
+  --ground: var(--night);
+  --ink: var(--blush);
+}
+[data-theme="dark"] .tone-olive {
+  --ground: var(--olive);
+  --ink: var(--blush);
+}
+[data-theme="dark"] .tone-pale {
+  --ground: var(--night);
+  --ink: var(--pale);
+}
+[class*="tone-"] {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+html {
+  background: var(--ground);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font: 400 var(--s) / 1.5 var(--font);
+  font-synthesis: none;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+b,
+strong {
+  font-weight: 700;
+}
+a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+button,
+select,
+summary,
+[type="checkbox"] {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+:target {
+  scroll-margin-top: 2rem;
+}
+
+.skip {
+  position: absolute;
+  z-index: 60;
+  left: var(--edge);
+  top: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink);
+  color: var(--ground);
+  transform: translateY(-110%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Links and buttons that are only words. A word gets heavy when you look at it, and its width stays the same. */
+.word {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  font-weight: 450;
+  font-stretch: 99.3%;
+  text-align: start;
+  transition:
+    font-weight 0.25s var(--out),
+    font-stretch 0.25s var(--out);
+}
+.word:hover,
+.word[aria-pressed="true"] {
+  font-weight: 760;
+  font-stretch: 94.6%;
+  text-decoration-thickness: 2px;
+}
+
+/* The main button is an eye that opens when you point at it and blinks when you press it. */
+.lens {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 15.5rem;
+  min-height: 5.75rem;
+  padding: 0 3.25rem;
+  color: var(--ground);
+  font-size: 1.3125rem;
+  font-weight: 640;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lens > svg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+  transition: transform 0.45s var(--out);
+}
+.lens:hover > svg {
+  transform: scale(1.03, 1.2);
+}
+.lens:active > svg {
+  transform: scale(1, 0.62);
+  transition-duration: 0.08s;
+}
+.lens:disabled {
+  cursor: progress;
+}
+.lens:focus-visible {
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Top of the page */
+.bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4.25rem;
+  padding-inline: var(--edge);
+}
+.bar-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 104%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+.bar .word {
+  text-decoration: none;
+}
+.bar .word:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.theme-eye {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: -0.375rem;
+}
+.theme-eye svg {
+  width: 2.25rem;
+  overflow: visible;
+}
+.theme-eye g {
+  transform-origin: 18px 12px;
+}
+.theme-eye circle {
+  transform-origin: 18px 12px;
+  /* In the dark a pupil gets wide. */
+  transform: scale(0.62);
+  transition: transform 0.7s var(--out);
+}
+[data-theme="dark"] .theme-eye circle {
+  transform: scale(1.15);
+}
+.theme-eye:hover circle {
+  transform: scale(0.85);
+}
+
+/* Lids that shut over the page or over the studio. The hole between them is drawn by src/lib/motion/lids.ts */
+.lids {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  fill: var(--night);
+  pointer-events: none;
+}
+.lids-page {
+  position: fixed;
+  z-index: 80;
+}
+.flood {
+  position: fixed;
+  z-index: 70;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  margin: -100px;
+  border-radius: 50%;
+  background: var(--olive);
+  pointer-events: none;
+}
+
+/* Small print */
+.print {
+  padding: clamp(3rem, 7vw, 6rem) var(--edge) 2.5rem;
+}
+.print-columns {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.25rem clamp(1rem, 2.5vw, 2.5rem);
+}
+.print-truth {
+  grid-column: span 5;
+  font-size: var(--l);
+  font-weight: 640;
+  font-stretch: 96%;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.print-notes {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 46rem;
+}
+.print-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2.6vw, 2.5rem);
+  padding-top: 1rem;
+}
+@media (max-width: 860px) {
+  .print-truth,
+  .print-notes {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Pages with text: how it works, privacy, not found, error */
+.sheet-page {
+  padding: clamp(1.5rem, 5vw, 4.5rem) var(--edge) clamp(4rem, 9vw, 8rem);
+}
+.sheet-page h1 {
+  max-width: 17ch;
+  font-size: var(--xl);
+  font-weight: 780;
+  font-stretch: 96%;
+  line-height: 0.96;
+  letter-spacing: -0.022em;
+}
+.sheet-page h2 {
+  grid-column: 1 / span 4;
+  font-size: var(--l);
+  font-weight: 700;
+  font-stretch: 96%;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+.sheet-page section {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+.sheet-page section > div {
+  grid-column: 5 / -1;
+  max-width: 46rem;
+  display: grid;
+  gap: 1.15rem;
+  font-size: var(--m);
+  line-height: 1.45;
+}
+.sheet-page dt {
+  font-weight: 700;
+}
+.sheet-page dd + dt {
+  margin-top: 1.25rem;
+}
+.sheet-page .lead {
+  max-width: 40rem;
+  margin-top: 1.75rem;
+  font-size: var(--l);
+  font-weight: 300;
+  line-height: 1.22;
+}
+@media (max-width: 860px) {
+  .sheet-page h2,
+  .sheet-page section > div {
+    grid-column: 1 / -1;
+  }
+}
+.lost {
+  min-height: 100svh;
+}
+.lost h1 span {
+  font-weight: 130;
+}
+.lost .lens {
+  margin-block: 2rem 1rem;
+}
+.sheet-page dl > div + div {
+  margin-top: 1.35rem;
+}
+.sheet-page li + li {
+  margin-top: 0.5rem;
+}
